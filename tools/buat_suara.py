@@ -57,7 +57,7 @@ def efek():
     for i, f in enumerate((1.0, 1.1, .9, 1.2)):
         d = .24; t = T(d); th = np.sin(sapu(260 * f, 92 * f, d, .35)) * env(len(t), .001, .05); kar = np.sin(sapu(620 * f, 380 * f, d, .5)) * env(len(t), .001, .028)
         s1 = bp(ns(d), 900 * f, 3400 * f) * env(len(t), .0008, .013); s2 = bp(ns(d), 1300 * f, 5200) * env(len(t), .0008, .02)
-        E[f'plak{i}'] = jadi(jumlah(d, (0, s1, 1.5), (.009, s2, 2.0), (.009, th[:-int(.01 * SR)], 1.15), (.009, kar[:-int(.01 * SR)], .55)), .86, 1.5)
+        E[f'plak{i}'] = jadi(jumlah(d, (0, s1, 2.6), (.009, s2, 4.6), (.009, th[:-int(.01 * SR)], .5), (.009, kar[:-int(.01 * SR)], .5)), .86, 1.25)  # tamparan harus terdengar di pengeras suara HP yang lemah nada rendahnya
     for i in range(3):  # bunyi renyah kecil setelah tamparan
         d = .13; b = [(rng.uniform(0, .07), bp(ns(.02), 1200 + 500 * i, 4200) * env(int(SR * .02), .0008, .004), rng.uniform(.4, 1)) for _ in range(9)]; E[f'kres{i}'] = jadi(jumlah(d, *b), .3)
     for i, f in enumerate((1, 1.12, 1.26, 1.41)):
@@ -78,7 +78,7 @@ def efek():
     d = .5; t = T(d); E['tv'] = jadi(jumlah(d, (0, pecah(.4, 1800, 4200, 9, .05), .8), (.03, np.sign(np.sin(2 * np.pi * 118 * t)) * bp(ns(d), 1200, 5000) * env(len(t), .003, .1), 1.6)), .52)
     d = .3; t = T(d); E['jatuh'] = jadi(jumlah(d, (0, lp(ns(.1), 1500) * env(int(SR * .1), .001, .02), 1.4), (0, np.sin(sapu(190, 90, .1)) * env(int(SR * .1), .001, .03), 1.2), (.1, lp(ns(.08), 1400) * env(int(SR * .08), .001, .013), .7)), .42)
     E['pulang'] = jadi(jumlah(.2, (0, np.sin(sapu(520, 700, .05)) * env(int(SR * .05), .002, .015), .8), (.07, np.sin(sapu(620, 860, .05)) * env(int(SR * .05), .002, .015), .8)), .28)
-    d = .45; t = T(d); E['ledak'] = jadi(lp(ns(d), 1100) * env(len(t), .003, .09) * 2.6 + np.sin(sapu(170, 44, d, .5)) * env(len(t), .002, .13) * 1.5, .75, 1.6)
+    d = .45; t = T(d); E['ledak'] = jadi(lp(ns(d), 1100) * env(len(t), .003, .09) * 2.6 + np.sin(sapu(170, 44, d, .5)) * env(len(t), .002, .13) * .9 + bp(ns(d), 500, 2400) * env(len(t), .002, .06) * 1.6, .75, 1.2)
     d = .26; t = T(d); z = bp(ns(d), 2200, 7000) * (np.sin(2 * np.pi * 62 * t) > .1); E['setrum'] = jadi((z * 1.3 + .35 * np.sin(sapu(1900, 500, d) + 4 * np.sin(2 * np.pi * 130 * t))) * env(len(t), .001, .08), .36)
     E['beranak'] = jadi(jumlah(.3, *[(.045 * i, np.sin(sapu(380 + 130 * i, 900 + 200 * i, .07)) * env(int(SR * .07), .003, .02), .8) for i in range(4)]), .42)
     d = .35; E['kapur'] = jadi(bp(ns(d), 600, 3000) * env(int(SR * d), .01, .07), .35)
@@ -98,8 +98,8 @@ def efek():
     d = 1.3; t = T(d); w = np.sin(np.pi * t / d) ** 2; n = ns(d); E['angin'] = jadi((bp(n, 260, 700) * (1 - t / d) + bp(n, 420, 1100) * (t / d)) * w, .3)
     # ---- suara tokoh ----
     E['e_hup0'] = jadi(mulut([('h', 'u', 'o', .13, 300, 380, 1)], 1.08), .3); E['e_hup1'] = jadi(mulut([('h', 'x', 'a', .14, 320, 280, 1)], 1.08), .3); E['e_hup2'] = jadi(mulut([('h', 'i', 'a', .17, 340, 420, 1)], 1.08), .3)
-    E['e_teriak'] = jadi(mulut([('h', 'e', 'e', .75, 390, 520, 1.1), ('', 'e', 'x', .32, 520, 330, 1)], 1.06, .16, 7), .85, 1.6)
-    E['e_kaget'] = jadi(mulut([('', 'a', 'a', .5, 620, 470, 1.1), ('', 'a', 'x', .15, 470, 380, .7)], 1.08, .1, 8), .62, 1.3)
+    E['e_teriak'] = jadi(mulut([('h', 'e', 'e', .75, 390, 520, 1.1), ('', 'e', 'x', .32, 520, 330, 1)], 1.06, .10, 7), .72)
+    E['e_kaget'] = jadi(mulut([('', 'a', 'a', .5, 620, 470, 1.1), ('', 'a', 'x', .15, 470, 380, .7)], 1.08, .07, 8), .6)
     E['e_aduh'] = jadi(mulut([('', 'a', 'a', .13, 330, 360, 1), ('d', 'u', 'u', .28, 390, 270, 1)], 1.08), .45)
     E['e_hore'] = jadi(mulut([('h', 'a', 'a', .09, 380, 400, 1), ('h', 'a', 'a', .09, 420, 440, 1), ('h', 'a', 'a', .1, 470, 480, 1), ('h', 'a', 'a', .26, 520, 400, 1.1)], 1.08), .5)
     E['e_sedih'] = jadi(mulut([('y', 'a', 'a', .3, 330, 300, .9), ('', 'a', 'x', .4, 300, 215, .8)], 1.05), .42)
@@ -109,8 +109,8 @@ def efek():
     def meong(f, d, k): t = T(d); u = t / d; fr = f * (1 + .28 * np.sin(np.pi * u ** .7)); return mulut([('m', 'i', 'a', d * .45, f, f * 1.28, .9), ('', 'a', 'u', d * .55, f * 1.28, f * .8, .9)], 1.2, .05)
     E['meong0'] = jadi(meong(480, .55, 1), .4); E['meong1'] = jadi(meong(390, .75, 1), .4)
     E['r_tawa'] = jadi(mulut([('h', 'i', 'i', .1, 640, 700, 1), ('h', 'i', 'i', .1, 700, 760, 1), ('h', 'i', 'i', .1, 640, 690, 1), ('h', 'i', 'a', .3, 820, 560, 1)], 1.25, .1), .5)
-    E['r_marah'] = jadi(mulut([('', 'i', 'a', .7, 520, 900, 1.2)], 1.2, .3, 16), .62, 1.8); d = 1.0; t = T(d); E['r_ancang'] = jadi(lp(np.sign(np.sin(sapu(70, 240, d))) * .5 + np.sin(sapu(140, 480, d)), 1400) * (t / d) ** 1.2, .45); E['r_aduh'] = jadi(mulut([('', 'a', 'u', .3, 760, 430, 1)], 1.25, .12, 10), .5)
-    x = jumlah(1.5, (0, E['plak0'], 1.2), (.05, E['ledak'], 1), (.12, lp(ns(.5), 900) * env(int(SR * .5), .01, .12), 1.5), (.3, mulut([('', 'i', 'a', .3, 900, 700, 1), ('', 'a', 'u', .7, 700, 200, .9)], 1.25, .15, 9), .28)); E['r_mati'] = jadi(x, .8, 1.3)
+    E['r_marah'] = jadi(mulut([('', 'i', 'a', .7, 520, 900, 1.2)], 1.2, .14, 16), .6); d = 1.0; t = T(d); E['r_ancang'] = jadi(lp(np.sign(np.sin(sapu(70, 240, d))) * .5 + np.sin(sapu(140, 480, d)), 1400) * (t / d) ** 1.2, .45); E['r_aduh'] = jadi(mulut([('', 'a', 'u', .3, 760, 430, 1)], 1.25, .12, 10), .5)
+    x = jumlah(1.5, (0, E['plak0'], 1.2), (.05, E['ledak'], 1), (.12, lp(ns(.5), 900) * env(int(SR * .5), .01, .12), 1.5), (.3, mulut([('', 'i', 'a', .3, 900, 700, 1), ('', 'a', 'u', .7, 700, 200, .9)], 1.25, .15, 9), .28)); E['r_mati'] = jadi(x, .8)
     # ---- bunyi berulang (sambungannya mulus) ----
     def putar(f, d): n = int(SR * d); m = int(SR * .15); x = f(d + .15)[:n + m]; y = x[:n].copy(); k = np.linspace(0, 1, m); y[:m] = x[:m] * np.sqrt(k) + x[n:n + m] * np.sqrt(1 - k); return y
     def deng(d): t = T(d); f = 2 * np.pi * np.cumsum(105 + 5 * np.sin(2 * np.pi * 3 * t) + 3 * np.sin(2 * np.pi * 7.3 * t)) / SR; x = sum(np.sin(f * k) / k for k in range(1, 9)); return lp(x, 750) * (.75 + .25 * np.sin(2 * np.pi * 21 * t))
@@ -142,7 +142,7 @@ def suling(f, d, prev=None):
     return (np.sin(ph) + .22 * np.sin(2 * ph) + .07 * np.sin(3 * ph) + bp(rng.standard_normal(len(t)), f * .9, f * 2.4) * .05) * e
 def organ(f, d): t = T(d); return sum(np.sin(2 * np.pi * f * k * t) * a for k, a in ((1, 1), (2, .6), (3, .35), (4, .22), (6, .1))) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .03)
 def bas(f, d): t = T(d); return lp(np.sin(2 * np.pi * f * t) + .45 * np.sin(4 * np.pi * f * t) + .16 * np.sin(6 * np.pi * f * t), 900) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .03) * (.55 + .45 * np.exp(-t / .22))
-def dut(naik=True): d = .3; t = T(d); return np.sin(sapu(*(74, 128) if naik else (120, 70), d, .7 if naik else .4)) * env(len(t), .003, .11)
+def dut(naik=True): d = .3; t = T(d); f = sapu(*(74, 128) if naik else (120, 70), d, .7 if naik else .4); return (np.sin(f) + .5 * np.sin(2 * f) + .34 * np.sin(3 * f) + .16 * np.sin(5 * f)) * env(len(t), .003, .1)
 def tung(f=235): d = .16; return np.sin(sapu(f * 1.12, f, d, .3)) * env(int(SR * d), .001, .045)
 def tak(): d = .08; return bp(ns(d), 900, 3800) * env(int(SR * d), .0008, .014) * 1.6 + np.sin(2 * np.pi * 760 * T(d)) * env(int(SR * d), .0008, .012) * .5
 def icik(): d = .07; return hp(ns(d), 5200) * env(int(SR * d), .003, .018)
@@ -178,7 +178,7 @@ def musik(nama, bpm, bar, akor, lagu, lead, pola, pengiring, trans=0, gema=.16):
     assert abs(at - bar * 4) < 1e-6, (nama, at)
     # gema ruang sederhana, ikut berputar
     ir = np.zeros(int(SR * 1.1)); m = len(ir); ir[:] = rng.standard_normal(m) * np.exp(-np.arange(m) / SR / .26); ir = lp(ir, 3400); F = np.fft.rfft; k = np.fft.irfft(F(kirim, n) * F(ir, n), n); k *= gema / (np.std(k) + 1e-9) * .28; kiri += k; kanan += np.roll(k, int(.011 * SR))
-    x = np.stack([kiri, kanan], 1); x = np.tanh(x * 1.15); x *= .72 / np.max(np.abs(x)); a, z = int(SR * .35), int(SR * .7); y = np.concatenate([x[-a:], x, x[:z]]); simpan('m-' + nama, y, '96k'); print(nama, round(L, 2), 'dtk', 'rms', round(float(np.sqrt(np.mean(x ** 2))), 3)); return [.35, round(n / SR, 6)]
+    x = np.stack([kiri, kanan], 1); x = np.tanh(x * 1.15); x *= .7 / np.max(np.abs(x)); a, z = int(SR * .35), int(SR * .7); y = np.concatenate([x[-a:], x, x[:z]]); simpan('m-' + nama, y, '112k'); print(nama, round(L, 2), 'dtk', 'rms', round(float(np.sqrt(np.mean(x ** 2))), 3)); return [.35, round(n / SR, 6)]
 
 KOPLO = {'k': 'D.xtx.tDx.Dtx.Tt', 'i': 'x.oxx.oxx.oxx.ox', 'b': [(0, 0, .45), (.75, 0, .25), (1.5, 7, .45), (2, 0, .45), (3, 7, .45), (3.5, 12, .4)], 'a': [(.5, .22), (1.5, .22), (2.5, .22), (3.25, .15), (3.5, .22)]}
 KOPLO2 = {'k': 'D.xtx.tDxD.txtTt', 'i': 'x.oxx.oxx.oxxoox', 'b': [(0, 0, .45), (.75, 0, .25), (1.5, 7, .45), (2, 12, .45), (2.75, 7, .25), (3, 5, .4), (3.5, 4, .4)], 'a': [(.5, .22), (1.5, .22), (2.5, .22), (3.5, .22)]}
