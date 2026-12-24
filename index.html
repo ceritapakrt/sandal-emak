@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sandal Emak</title>
+<meta name="description" content="Kecoa mengincar lauk Emak. Tarik, bidik, lepas sandalnya, lalu tangkap lagi sebelum mereka sampai ke meja.">
+<meta name="theme-color" content="#c8553d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sandal Emak">
+<meta property="og:title" content="Sandal Emak">
+<meta property="og:description" content="Kecoa mengincar lauk Emak. Sandalnya cuma sepasang. Kuat sampai level berapa?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="icons/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="hud" class="hilang">
+    <div class="hud-kiri"><b id="hLevel">1. Dapur</b><div class="gel" id="hGel"></div></div>
+    <div class="hud-skor" id="hSkor">0</div>
+    <button class="bJeda" id="bJeda" aria-label="Jeda"><i></i><i></i></button>
+  </div>
+  <div id="layar" class="hilang"></div>
+  <div id="tanya" class="hilang"></div>
+</div>
+<noscript>Game ini butuh JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

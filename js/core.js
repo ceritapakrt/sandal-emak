@@ -16,7 +16,7 @@ export function acak(w) { // mulberry32, keadaannya ikut tersimpan
 const antara = (w, a, b) => a + (b - a) * acak(w);
 const lv = (w, id) => w.jurus[id] || 0;
 
-export const tangan = (w) => ({ x: W / 2, y: w.H - MEJA - 82 });
+export const tangan = (w) => ({ x: W / 2, y: w.H - MEJA - 112 });
 export const yMeja = (w) => w.H - MEJA;
 export const lebarHap = (w) => D.R_HAP * [1, 1.55, 2.1][lv(w, 'karet')];
 export const jariSandal = (w) => D.R_SANDAL * [1, 1.4, 1.75][lv(w, 'jumbo')];
@@ -28,7 +28,7 @@ function pasangRintangan(w) {
   const tambah = (jenis, x, yy, lw, th, hp, lain) => r.push({ id: r.length + 1, jenis, x, y: yy, w: lw, h: th, hp, goy: 0, ...lain });
   if (L.rintangan === 'tamu') {
     tambah('piring', 128, y(0.13), 42, 42, 1); tambah('piring', 200, y(0.10), 42, 42, 1); tambah('piring', 272, y(0.13), 42, 42, 1);
-    tambah('tv', 66, y(0.47), 92, 64, 2); tambah('bapak', 326, y(0.56), 122, 58, 99, { bangun: 0 });
+    tambah('tv', 66, y(0.47), 92, 64, 2); tambah('bapak', 326, y(0.69), 122, 58, 99, { bangun: 0 });
   } else if (L.rintangan === 'mandi') {
     tambah('cermin', 84, y(0.30), 62, 78, 2); tambah('cermin', 316, y(0.30), 62, 78, 2);
   } else if (L.rintangan === 'jemuran') {
@@ -41,6 +41,12 @@ function pasangRintangan(w) {
   w.rint = r;
 }
 
+// layar diputar atau ukurannya berubah di tengah permainan: letak semua benda disesuaikan
+export function ubahTinggi(w, H) {
+  if (H === w.H) return; const k = (H - MEJA - TOP) / (w.H - MEJA - TOP), y = (v) => TOP + (v - TOP) * k, lama = w.rint; w.H = H;
+  for (const f of w.foes) f.y = y(f.y); for (const s of w.sandals) s.y = y(s.y); for (const m of w.minis) m.y = y(m.y);
+  pasangRintangan(w); w.rint.forEach((q, i) => { const o = lama[i]; if (o) { q.hp = o.hp; q.rusak = o.rusak; q.bangun = o.bangun; } });
+}
 export function buatDunia({ level = 1, seed = 1, H = 700, jurus = {}, mode = 'cerita' } = {}) {
   const L = D.LEVEL[level - 1];
   const w = {
@@ -249,8 +255,8 @@ function gerakFoe(w, f, dt) {
     }
     if (f.st === 'gigit') { if (f.t > 0.5) { w.gatal = 1.5; w.ev.push({ e: 'gatal', x: f.x, y: f.y }); f.st = 'mundur'; f.t = 0; } return; }
     if (f.st === 'mundur') { f.y -= f.v * 1.5 * dt; f.x += Math.sin(f.t * 5 + f.ph) * 120 * dt; f.x = jep(f.x, 20, W - 20); if (f.y < TOP + F * 0.35) { f.st = 'datang'; } return; }
-    const a = Math.atan2(T.y - 6 - f.y, T.x - f.x) + 1.35 * Math.sin(f.t * 4.2 + f.ph); f.x = jep(f.x + Math.cos(a) * f.v * dt, -26, W + 26); f.y += Math.sin(a) * f.v * dt; f.arah = a;
-    if (jrk(f.x, f.y, T.x, T.y) < 34) { f.st = 'gigit'; f.t = 0; } return;
+    const a = Math.atan2(T.y + 14 - f.y, T.x - f.x) + 1.35 * Math.sin(f.t * 4.2 + f.ph); f.x = jep(f.x + Math.cos(a) * f.v * dt, -26, W + 26); f.y += Math.sin(a) * f.v * dt; f.arah = a;
+    if (jrk(f.x, f.y, T.x, T.y + 14) < 36) { f.st = 'gigit'; f.t = 0; } return;
   }
   // kecoa: menuju barang di meja
   let b = w.barang[f.tuju];
