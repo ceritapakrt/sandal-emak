@@ -1,0 +1,12 @@
+<!-- Pembuat ikon dan gambar pratinjau. Buka lewat server lokal, lalu simpan kanvasnya. -->
+<body style="margin:0;background:#888"><canvas id="i512" width="512" height="512"></canvas><canvas id="i192" width="192" height="192"></canvas><canvas id="og" width="1200" height="630"></canvas>
+<script type="module">
+import * as A from '../js/art.js';
+await Promise.all([document.fonts.load('20px "Lilita One"')]);
+const sinar=(c,x,y,r)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffe27a');g.addColorStop(.55,'#ff9a4d');g.addColorStop(1,'#ff4f86');c.fillStyle=g;c.fillRect(-2000,-2000,5000,5000);c.save();c.translate(x,y);c.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<14;i++){c.rotate(Math.PI*2/14);c.beginPath();c.moveTo(0,0);c.lineTo(-r*.13,-r*1.6);c.lineTo(r*.13,-r*1.6);c.fill()}c.restore()};
+for(const n of [512,192]){const c=document.getElementById('i'+n).getContext('2d');c.scale(n/512,n/512);sinar(c,256,250,360);A.emak(c,236,520,2.55,{pose:'tarik',bidik:1.25,tarik:.8,tangan2:2,t:1});}
+const c=document.getElementById('og').getContext('2d');sinar(c,330,330,620);A.emak(c,300,640,3.3,{pose:'tarik',bidik:1.1,tarik:.8,tangan2:2,t:1});
+A.terbang(c,900,120,{arah:1.2},.3,{S:2});A.kecoa(c,1090,470,{arah:2.6,lari:true},.3,{S:2.2});A.kecoa(c,660,540,{arah:3.6,lari:true},.2,{S:1.9});A.pakrt(c,1050,624,1.35,{t:2,lx:-.6});A.sandal(c,620,120,.9,2.1);
+const k=(s,u,x,y,r,f)=>{c.save();c.translate(x,y);c.rotate(r);c.textAlign='center';c.lineJoin='round';c.font=u+'px "Lilita One"';c.lineWidth=u*.3;c.strokeStyle=A.G;c.strokeText(s,0,u*.08);c.strokeText(s,0,0);c.lineWidth=u*.13;c.strokeStyle='#fff';c.strokeText(s,0,0);c.fillStyle=f;c.fillText(s,0,0);c.restore()};
+k('SANDAL',148,830,300,-.04,'#ff3d81');k('EMAK',180,850,455,.03,'#7b4bd6');window.jadi=1;
+</script><style>@font-face{font-family:"Lilita One";src:url(../fonts/lilita.woff2)}</style>

@@ -21,7 +21,7 @@ class Game {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.tinggal(); else this.suara.lanjut(); }); addEventListener('pagehide', () => this.tinggal()); addEventListener('blur', () => { if (this.modus === 'main') this.jeda(); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') this.kembali(); }); history.replaceState({ se: 0 }, ''); addEventListener('popstate', () => { if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') { this.kembali(); if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') history.pushState({ se: 1 }, ''); } });
     $('bJeda').onclick = () => this.jeda(); const bangun = () => { this.suara.mulai(); }; for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) addEventListener(e, bangun, { passive: true });
-    this.keBeranda(); requestAnimationFrame((t) => this.putar(t));
+    this.keBeranda(); if (!Q.has('manual')) requestAnimationFrame((t) => this.putar(t));
   }
   // ---------- ukuran ----------
   ukur() {
@@ -109,7 +109,10 @@ class Game {
 
   // ---------- putaran waktu ----------
   putar(now) {
-    requestAnimationFrame((t) => this.putar(t)); if (document.hidden) { this.lalu = now; return; } let dt = (now - (this.lalu || now)) / 1000; this.lalu = now; if (dt > 0.1) dt = 0.1; if (dt <= 0) return; this.t += dt; const w = this.w;
+    requestAnimationFrame((t) => this.putar(t)); if (document.hidden) { this.lalu = now; return; } let dt = (now - (this.lalu || now)) / 1000; this.lalu = now; if (dt > 0.1) dt = 0.1; if (dt > 0) this.bingkai(dt);
+  }
+  bingkai(dt) {
+    this.t += dt; const w = this.w;
     if (!w) { this.g.t += dt; lukisBeranda(this.g, this.t); return; }
     if (this.modus === 'main') {
       // HP yang terus kewalahan: mode ringan menyala sendiri, sekali saja

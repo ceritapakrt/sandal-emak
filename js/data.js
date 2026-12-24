@@ -32,7 +32,7 @@ export const FOE = {
   nyamuk:  { nama: 'Nyamuk',          hp: 1, r: 17, v: 80,  poin: 25 },
   tikus:   { nama: 'Tikus',           hp: 2, r: 26, v: 74, poin: 35 },
   anak:    { nama: 'Anak Kecoa',      hp: 1, r: 14, v: 52,  poin: 5 },
-  ratu:    { nama: 'Ratu Kecoa',      hp: 30, r: 46, v: 60, poin: 500 },
+  ratu:    { nama: 'Ratu Kecoa',      hp: 58, r: 46, v: 60, poin: 500 },
 };
 
 // ---------- level ----------
@@ -55,13 +55,13 @@ export const LEVEL = [
     id: 'tamu', no: 2, nama: 'Ruang Tamu', baru: 'Ada yang tidak boleh kena',
     ket: 'Tamu belum datang, kecoa sudah.',
     barang: ['nastar', 'kastengel', 'kacang', 'sirup'], sebut: 'suguhan',
-    bintang3: { jenis: 'utuh', teks: 'Piring, TV, dan tidur Bapak aman' },
+    bintang3: { jenis: 'utuh', n: 2, teks: 'Barang terlarang kena paling banyak 2 kali' },
     rintangan: 'tamu',
     g: [
       { n: 18, jeda: [1.3, 1.9], isi: { jalan: 5, terbang: 1 }, baris: 0.2, cepat: 1.45 },
-      { n: 36, jeda: [0.8, 1.3], isi: { jalan: 4, terbang: 2, helm: 1 }, baris: 0.25, cepat: 1.7 },
-      { n: 52, jeda: [0.6, 1.0], isi: { jalan: 4, terbang: 3, helm: 2 }, baris: 0.3, cepat: 1.95 },
-      { n: 70, jeda: [0.45, 0.8], isi: { jalan: 4, terbang: 4, helm: 3 }, baris: 0.35, cepat: 2.2 },
+      { n: 34, jeda: [0.85, 1.35], isi: { jalan: 4, terbang: 2, helm: 1 }, baris: 0.25, cepat: 1.7 },
+      { n: 48, jeda: [0.65, 1.08], isi: { jalan: 4, terbang: 3, helm: 2 }, baris: 0.3, cepat: 1.95 },
+      { n: 62, jeda: [0.5, 0.88], isi: { jalan: 4, terbang: 4, helm: 3 }, baris: 0.35, cepat: 2.15 },
     ],
   },
   {
@@ -71,10 +71,10 @@ export const LEVEL = [
     bintang3: { jenis: 'beruntun', n: 3, teks: 'Kena 3 sekaligus dalam satu lemparan' },
     rintangan: 'mandi', licin: true,
     g: [
-      { n: 20, jeda: [1.2, 1.8], isi: { jalan: 4, nyamuk: 2 }, baris: 0.25, cepat: 1.5 },
-      { n: 38, jeda: [0.75, 1.25], isi: { jalan: 4, terbang: 2, nyamuk: 3 }, baris: 0.3, cepat: 1.8 },
-      { n: 54, jeda: [0.55, 1.0], isi: { jalan: 3, terbang: 3, nyamuk: 3, helm: 1 }, baris: 0.3, cepat: 2.05 },
-      { n: 72, jeda: [0.42, 0.8], isi: { jalan: 3, terbang: 3, nyamuk: 4, helm: 2 }, baris: 0.35, cepat: 2.3 },
+      { n: 20, jeda: [1.2, 1.8], isi: { jalan: 4, nyamuk: 2 }, baris: 0.25, cepat: 1.55 },
+      { n: 40, jeda: [0.72, 1.2], isi: { jalan: 4, terbang: 2, nyamuk: 3 }, baris: 0.3, cepat: 1.85 },
+      { n: 58, jeda: [0.52, 0.92], isi: { jalan: 3, terbang: 3, nyamuk: 3, helm: 1 }, baris: 0.3, cepat: 2.15 },
+      { n: 76, jeda: [0.4, 0.74], isi: { jalan: 3, terbang: 3, nyamuk: 4, helm: 2 }, baris: 0.35, cepat: 2.4 },
     ],
   },
   {
@@ -84,10 +84,10 @@ export const LEVEL = [
     bintang3: { jenis: 'hap', n: 14, teks: 'Tangkap sandal (HAP!) 14 kali' },
     rintangan: 'jemuran', angin: true,
     g: [
-      { n: 18, jeda: [1.25, 1.9], isi: { jalan: 3, terbang: 2, tikus: 1 }, baris: 0.25, cepat: 1.4 },
-      { n: 32, jeda: [0.85, 1.4], isi: { jalan: 3, terbang: 3, tikus: 2 }, baris: 0.3, cepat: 1.6 },
-      { n: 44, jeda: [0.7, 1.15], isi: { jalan: 2, terbang: 3, tikus: 2, nyamuk: 2 }, baris: 0.3, cepat: 1.8 },
-      { n: 58, jeda: [0.55, 0.95], isi: { jalan: 2, terbang: 4, tikus: 3, nyamuk: 2, helm: 1 }, baris: 0.35, cepat: 2.0 },
+      { n: 18, jeda: [1.25, 1.9], isi: { jalan: 3, terbang: 2, tikus: 1 }, baris: 0.25, cepat: 1.45 },
+      { n: 34, jeda: [0.85, 1.35], isi: { jalan: 4, terbang: 3, tikus: 2 }, baris: 0.3, cepat: 1.65 },
+      { n: 48, jeda: [0.66, 1.08], isi: { jalan: 3, terbang: 3, tikus: 2, nyamuk: 2 }, baris: 0.3, cepat: 1.85 },
+      { n: 62, jeda: [0.52, 0.9], isi: { jalan: 3, terbang: 4, tikus: 2, nyamuk: 2, helm: 1 }, baris: 0.35, cepat: 2.05 },
     ],
   },
   {
@@ -97,10 +97,10 @@ export const LEVEL = [
     bintang3: { jenis: 'barang', n: 4, teks: 'Menang dengan semua lauk utuh' },
     rintangan: 'gelap', gelap: true,
     g: [
-      { n: 24, jeda: [1.0, 1.6], isi: { jalan: 4, terbang: 2 }, baris: 0.3, cepat: 1.6 },
-      { n: 42, jeda: [0.7, 1.15], isi: { jalan: 3, terbang: 3, helm: 2 }, baris: 0.3, cepat: 1.9 },
-      { n: 58, jeda: [0.52, 0.92], isi: { jalan: 3, terbang: 3, helm: 2, nyamuk: 2, tikus: 1 }, baris: 0.35, cepat: 2.15 },
-      { bos: true, n: 1, jeda: [1, 1], isi: { jalan: 1 }, cepat: 1.9 },
+      { n: 26, jeda: [1.0, 1.5], isi: { jalan: 4, terbang: 2 }, baris: 0.3, cepat: 1.75 },
+      { n: 46, jeda: [0.65, 1.05], isi: { jalan: 3, terbang: 3, helm: 2 }, baris: 0.3, cepat: 2.05 },
+      { n: 64, jeda: [0.48, 0.84], isi: { jalan: 3, terbang: 3, helm: 2, nyamuk: 3 }, baris: 0.35, cepat: 2.35 },
+      { bos: true, n: 1, jeda: [1, 1], isi: { jalan: 1 }, cepat: 2.1 },
     ],
   },
 ];

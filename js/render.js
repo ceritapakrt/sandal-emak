@@ -88,6 +88,7 @@ export class Penggambar {
     if (w.kapur > 0) { const y = C.yMeja(w) - 7; A.garis(c, [16, y, W - 16, y], 8, 'rgba(255,255,255,.95)'); A.garis(c, [16, y, W - 16, y], 2.4, '#b9c9ff'); }
     // serangga yang merayap lebih dulu, yang terbang di atasnya
     const atas = (f) => f.j === 'terbang' || f.j === 'nyamuk' || f.j === 'ratu'; for (const f of w.foes) if (!atas(f)) this.foe(c, w, f, t); for (const f of w.foes) if (atas(f)) this.foe(c, w, f, t);
+    c.drawImage(this.latar, 0, 0, this.latar.width, Math.round((TOP + 1.5) * s), 0, 0, W, Math.round((TOP + 1.5) * s) / s); // balok atas menutupi serangga yang baru masuk
     this.emak(c, w, t); c.drawImage(this.meja, 0, this.mejaY, W, this.meja.height / s);
     this.barang(c, w, t); A.pakrt(c, 41, H - 5, 0.72, { t, rupa: this.mukaT > 0 ? this.muka : 'sinis', lx: 0.55, ly: -0.5 });
     if (L.gelap) this.gelap(c, w, t);

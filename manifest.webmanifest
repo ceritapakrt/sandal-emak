@@ -1,0 +1,16 @@
+{
+  "name": "Sandal Emak",
+  "short_name": "Sandal Emak",
+  "description": "Kecoa mengincar lauk Emak. Tarik, bidik, lepas sandalnya, lalu tangkap lagi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5b2350",
+  "theme_color": "#c8553d",
+  "lang": "id",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

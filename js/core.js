@@ -27,7 +27,7 @@ function pasangRintangan(w) {
   const L = dataLevel(w), F = w.H - MEJA - TOP, y = (f) => TOP + F * f, r = [];
   const tambah = (jenis, x, yy, lw, th, hp, lain) => r.push({ id: r.length + 1, jenis, x, y: yy, w: lw, h: th, hp, goy: 0, ...lain });
   if (L.rintangan === 'tamu') {
-    tambah('piring', 128, y(0.13), 42, 42, 1); tambah('piring', 200, y(0.10), 42, 42, 1); tambah('piring', 272, y(0.13), 42, 42, 1);
+    tambah('piring', 134, y(0.13), 42, 42, 1); tambah('piring', 266, y(0.13), 42, 42, 1);
     tambah('tv', 66, y(0.47), 92, 64, 2); tambah('bapak', 326, y(0.69), 122, 58, 99, { bangun: 0 });
   } else if (L.rintangan === 'mandi') {
     tambah('cermin', 84, y(0.30), 62, 78, 2); tambah('cermin', 316, y(0.30), 62, 78, 2);
@@ -150,7 +150,8 @@ export function ramal(w, sudut) {
 // ---------- serangga ----------
 function foeBaru(w, j, x, y, lain) {
   const F = D.FOE[j];
-  return { id: w.nid++, j, x, y, hp: F.hp, hpm: F.hp, r: F.r, v: F.v * (j === 'ratu' ? 1 : (dataLevel(w).g[w.gel].cepat || 1)), ph: acak(w) * 6.28, st: 'datang', t: 0, tj: antara(w, 0.6, 1.2), lari: true, tuju: -1, bawa: -1, arah: Math.PI / 2, puyeng: 0, kedip: 0, cd: 0, ...lain };
+  return { id: w.nid++, j, x, y, hp: F.hp, hpm: F.hp, r: F.r, v: F.v * (j === 'ratu' ? 1 : (dataLevel(w).g[w.gel].cepat || 1)) * (j === 'ratu' || j === 'tikus' ? 1 : jep((w.H - MEJA - TOP) / 549, 0.8, 1.3)), // layar pendek = lebih pelan, jadi waktunya sama di semua HP
+    ph: acak(w) * 6.28, st: 'datang', t: 0, tj: antara(w, 0.6, 1.2), lari: true, tuju: -1, bawa: -1, arah: Math.PI / 2, puyeng: 0, kedip: 0, cd: 0, ...lain };
 }
 function pilihJenis(w, isi) { const k = Object.keys(isi); let r = acak(w) * k.reduce((a, c) => a + isi[c], 0); for (const q of k) if ((r -= isi[q]) <= 0) return q; return k[0]; }
 function datangkan(w) {
@@ -200,7 +201,7 @@ function lukaiRatu(w, f, n, sebab, s) {
   return false;
 }
 function gerakRatu(w, f, dt) {
-  const F = w.H - MEJA - TOP, c = f.marah ? 0.68 : 1; f.t += dt; f.tl = (f.tl || 0) + dt; f.ts = (f.ts === undefined ? 2.5 : f.ts) - dt; f.tt = (f.tt === undefined ? 7 : f.tt) - dt;
+  const F = w.H - MEJA - TOP, c = f.marah ? 0.68 : 1; f.t += dt; f.tl = (f.tl || 0) + dt; f.ts = (f.ts === undefined ? 2.5 : f.ts) - dt; f.tt = (f.tt === undefined ? 5 : f.tt) - dt;
   const px = 200 + 128 * Math.sin(f.tl * (f.marah ? 1.05 : 0.75)), py = TOP + F * 0.2 + 24 * Math.sin(f.tl * 1.9);
   if (f.st === 'datang') f.st = 'masuk';
   if (f.st === 'masuk') { f.y += (py - f.y) * Math.min(1, dt * 1.6); f.x += (px - f.x) * Math.min(1, dt * 1.6); if (f.t > 1.8) { f.st = 'patroli'; f.t = 0; } return; }
@@ -215,8 +216,8 @@ function gerakRatu(w, f, dt) {
     if (d < v + 4) { f.bawa = f.tuju; b.bawa = f.id; f.st = 'kabur'; f.t = 0; f.tahan = 0; w.ev.push({ e: 'curi', i: f.bawa, x: f.x, y: f.y, j: 'ratu' }); } else { f.x += (tx - f.x) / d * v; f.y += (ty - f.y) / d * v; }
   } else if (f.st === 'kabur') {
     f.y -= (f.marah ? 105 : 85) * dt; f.x += Math.sin(f.t * 2.4) * 60 * dt; f.x = jep(f.x, 50, W - 50);
-    if (f.y < TOP + F * 0.14) { const b = w.barang[f.bawa]; b.hilang = true; b.bawa = 0; w.ev.push({ e: 'hilang', i: f.bawa, x: f.x, y: f.y }); f.bawa = -1; f.st = 'patroli'; f.tt = 8 * c; }
-  } else if (f.st === 'pingsan') { f.y += (Math.min(f.y + 40, TOP + F * 0.62) - f.y) * dt * 2; if (f.t > 1.9) { f.st = 'patroli'; f.t = 0; f.tt = 7.5 * c; } }
+    if (f.y < TOP + F * 0.14) { const b = w.barang[f.bawa]; b.hilang = true; b.bawa = 0; w.ev.push({ e: 'hilang', i: f.bawa, x: f.x, y: f.y }); f.bawa = -1; f.st = 'patroli'; f.tt = 6.5 * c; }
+  } else if (f.st === 'pingsan') { f.y += (Math.min(f.y + 40, TOP + F * 0.62) - f.y) * dt * 2; if (f.t > 1.9) { f.st = 'patroli'; f.t = 0; f.tt = 6.2 * c; } }
 }
 function gerakFoe(w, f, dt) {
   f.kedip = Math.max(0, f.kedip - dt); f.cd = Math.max(0, f.cd - dt);
@@ -241,7 +242,8 @@ function gerakFoe(w, f, dt) {
   }
   if (f.st === 'ambil') { if (f.t > 0.75) { const b = w.barang[f.tuju]; if (!b || b.hilang || (b.bawa && b.bawa !== f.id)) { f.st = f.j === 'tikus' ? 'meja' : 'datang'; f.tuju = -1; return; } b.bawa = f.id; f.bawa = f.tuju; f.st = 'kabur'; f.t = 0; f.dir = b.x < 200 ? -1 : 1; w.ev.push({ e: 'curi', i: f.bawa, x: f.x, y: f.y, j: f.j }); } return; }
   if (f.st === 'kabur') {
-    if (f.j === 'tikus') { f.x += f.dir * f.v * 0.62 * dt; f.arah = f.dir > 0 ? 0 : Math.PI; }
+    if (f.j === 'tikus') { // melompat balik ke tali, lalu kabur ke sisi yang jauh: masih sempat ditimpuk
+      const yt = TOP + F * 0.56 - 13; if (f.y > yt + 1) { f.y = Math.max(yt, f.y - 230 * dt); f.x += (200 - f.x) * dt * 0.5; f.dir = f.x < 200 ? 1 : -1; } else f.x += f.dir * f.v * 0.72 * dt; f.arah = f.dir > 0 ? 0 : Math.PI; }
     else { const v = Math.max(50, f.v * 1.05); f.y -= v * dt; f.x = jep(f.x + Math.sin(f.t * 2.6 + f.ph) * 46 * dt, 22, W - 22); f.arah = -Math.PI / 2 + Math.sin(f.t * 2.6 + f.ph) * 0.4; }
     if (f.y < TOP - 22 || f.x < -34 || f.x > W + 34) { const b = w.barang[f.bawa]; b.hilang = true; b.bawa = 0; f.hp = 0; f.pergi = true; w.ev.push({ e: 'hilang', i: f.bawa, x: jep(f.x, 30, W - 30), y: Math.max(TOP + 20, f.y) }); f.bawa = -1; }
     return;
@@ -279,7 +281,7 @@ function ambil(w, f) { f.st = 'ambil'; f.t = 0; w.ev.push({ e: 'sentuh', i: f.tu
 // ---------- tumbukan ----------
 function kenai(w, s, r, n) {
   for (const f of w.foes) {
-    if (f.hp <= 0 || f.y < TOP - 8 || s.kena.includes(f.id) || jrk(s.x, s.y, f.x, f.y) > r + f.r) continue;
+    if (f.hp <= 0 || f.y < TOP + 6 || s.kena.includes(f.id) || jrk(s.x, s.y, f.x, f.y) > r + f.r) continue;
     s.kena.push(f.id); const dmg = n + (s.kecil ? 0 : lv(w, 'pantul') * Math.min(4, s.pantul)); const mati = lukai(w, f, dmg, s.kecil ? 'anak' : 'sandal', s); s.balik = true;
     if (!s.kecil && s.api) ledak(w, s, f.x, f.y);
     if (!s.kecil && lv(w, 'setrum')) setrum(w, s, f);
@@ -290,7 +292,7 @@ function kenai(w, s, r, n) {
 }
 function ledak(w, s, x, y) {
   const R = lv(w, 'panas') > 1 ? 105 : 72; w.ev.push({ e: 'ledak', x, y, R });
-  for (const f of w.foes) if (f.hp > 0 && !s.kena.includes(f.id) && f.y > TOP - 8 && jrk(x, y, f.x, f.y) < R + f.r * 0.5) { s.kena.push(f.id); lukai(w, f, 1, 'api', s); }
+  for (const f of w.foes) if (f.hp > 0 && !s.kena.includes(f.id) && f.y > TOP + 6 && jrk(x, y, f.x, f.y) < R + f.r * 0.5) { s.kena.push(f.id); lukai(w, f, 1, 'api', s); }
 }
 function setrum(w, s, asal) {
   const n = [0, 1, 2, 4][lv(w, 'setrum')]; let dari = asal; const sudah = new Set([asal.id]);
@@ -365,6 +367,8 @@ export function langkah(w, dt) {
     if (w.sisa > 0 && w.tSpawn <= 0) { datangkan(w); w.tSpawn = antara(w, g.jeda[0], g.jeda[1]); }
   }
   for (const f of w.foes.slice()) if (f.hp > 0) gerakFoe(w, f, dt);
+  // saling menjauh sedikit, supaya tidak menumpuk jadi satu gumpalan
+  for (let i = 0; i < w.foes.length; i++) { const a = w.foes[i]; if (a.st !== 'datang' || a.j === 'ratu') continue; for (let j = i + 1; j < w.foes.length; j++) { const b = w.foes[j]; if (b.st !== 'datang' || b.j === 'ratu') continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = (a.r + b.r) * 0.92; if (d < m) { const k = (m - d) / d * 1.6 * dt; a.x -= dx * k; a.y -= dy * k * 0.6; b.x += dx * k; b.y += dy * k * 0.6; } } }
   if (w.foes.some((f) => f.hp <= 0)) w.foes = w.foes.filter((f) => f.hp > 0);
   if (w.fase === 'main') {
     if (w.barang.every((b) => b.hilang)) { w.fase = 'tumbang'; w.tf = 0; w.ev.push({ e: 'tumbang' }); return; }
@@ -380,7 +384,7 @@ export function langkah(w, dt) {
 export const sisaBarang = (w) => w.barang.filter((b) => !b.hilang).length;
 export function syarat3(w) {
   const q = dataLevel(w).bintang3;
-  return q.jenis === 'hap' ? w.hapN >= q.n : q.jenis === 'utuh' ? w.pecah === 0 : q.jenis === 'beruntun' ? w.beruntun >= q.n : sisaBarang(w) >= q.n;
+  return q.jenis === 'hap' ? w.hapN >= q.n : q.jenis === 'utuh' ? w.pecah <= q.n : q.jenis === 'beruntun' ? w.beruntun >= q.n : sisaBarang(w) >= q.n;
 }
 // bintang 1 = menang, 2 = paling banyak satu barang hilang, 3 = tantangan khas level
 export const rincianBintang = (w) => [true, sisaBarang(w) >= 3, syarat3(w)];
