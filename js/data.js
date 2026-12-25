@@ -2,16 +2,20 @@
 //  SANDAL EMAK — DATA & SETELAN
 //  Semua angka keseimbangan, level, jurus, dan kalimat ada di sini.
 // ============================================================
-export const VERSION = '0.1.0';
+export const VERSION = '1.0.0';
 
 export const CONFIG = {
-  gaId: '',                                   // isi dengan ID GA4 (G-XXXXXXX) sebelum rilis
+  gaId: 'G-26SXQ1FQ6Y',                       // ID Google Analytics 4
   youtube: 'https://www.youtube.com/@kostanggaltua',
   instagram: 'https://www.instagram.com/littlefindsbylia/',
+  tiktok: 'https://www.tiktok.com/@littlefindsbyliaa',
+  facebook: 'https://www.facebook.com/ceritapakrt',
+  laman: 'https://littlefindsbylia.my.id/?utm_source=sandal_emak&utm_medium=game',
+  mampir: 'https://warkop.littlefindsbylia.my.id/?utm_source=sandal_emak&utm_medium=game',
+  alamat: 'https://sandal.littlefindsbylia.my.id/',
   shortTerbaru: '',                           // opsional: alamat satu Short tertentu. Kosong = ke channel
   tantanganHarian: false,                     // disiapkan untuk versi lengkap
   koleksiSandal: false,
-  bagikanSkor: false,
 };
 
 export const W = 400;                          // lebar logis lapangan

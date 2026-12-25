@@ -3,7 +3,7 @@
 Game lempar sandal untuk HP. Kecoa mengincar barang di meja Emak, dan sandalnya cuma sepasang.
 Gratis, dimainkan di peramban, dan menjadi pintu ke channel [Kos Tanggal Tua](https://www.youtube.com/@kostanggaltua).
 
-**Status: versi percobaan 0.1.0, lima level.**
+**Versi 1.0.0, lima level.**
 
 ## Cara main
 
@@ -24,7 +24,9 @@ Gratis, dimainkan di peramban, dan menjadi pintu ke channel [Kos Tanggal Tua](ht
 
 Settings → Pages → Deploy from a branch → `main` / `(root)` → Save. Tidak ada proses build.
 
-Sebelum rilis umum, isi `CONFIG.gaId` di `js/data.js` dengan ID Google Analytics 4. Selama kosong, tidak ada yang dicatat.
+Semua tautan platform dan ID Google Analytics ada di `CONFIG` pada `js/data.js`.
+
+Tantangan teman memakai tautan `?l=LEVEL&s=SKOR`. Level itu bisa langsung dimainkan, tetapi tidak membuka level bagi yang belum sampai ke sana.
 
 ## Susunan berkas
 
@@ -32,14 +34,14 @@ Sebelum rilis umum, isi `CONFIG.gaId` di `js/data.js` dengan ID Google Analytics
 - `js/core.js`: aturan main, tanpa gambar dan suara. Keadaan permainan berupa JSON dengan angka acak ber-seed, jadi tantangan yang sama untuk semua orang tinggal memakai seed yang sama.
 - `js/render.js`, `js/art.js`, `js/latar.js`, `js/beranda.js`: gambar, semuanya digambar dengan kode.
 - `js/audio.js`, `audio/`: suara. Dibuat oleh `tools/buat_suara.py`, tanpa rekaman.
-- `js/ui.js`, `js/main.js`, `js/simpan.js`, `js/analytics.js`: menu, sentuhan, simpanan, pencatat.
+- `js/ui.js`, `js/main.js`, `js/simpan.js`, `js/analytics.js`, `js/kartu.js`: menu, sentuhan, simpanan, pencatat, kartu tantangan.
 - `tools/sim.mjs`: bot penguji keseimbangan. Jalankan `node tools/sim.mjs 12`.
 
 Naik versi: ubah `VERSION` di `js/data.js` dan `CACHE` di `sw.js`.
 
 ## Roadmap (disetujui 24 Desember 2026, belum dikerjakan)
 
-1. **Game lengkap:** mode tanpa batas, Tantangan Harian, koleksi sandal, kartu skor untuk dibagikan, dan kode dari Short.
+1. **Game lengkap:** mode tanpa batas, Tantangan Harian, koleksi sandal, dan kode dari Short.
    Dibuka kalau pencoba memainkannya 3 ronde atau lebih dalam sehari.
 2. **Level 6 sampai 10, Kos:** Dodo dan warga lain muncul sebagai yang tidak boleh kena. Bos: Tikus Got.
    Dibuka kalau sekitar 20% pemain kembali keesokan harinya.

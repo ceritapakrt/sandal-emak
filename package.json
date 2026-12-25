@@ -1,1 +1,1 @@
-{ "name": "sandal-emak", "version": "0.1.0", "private": true, "type": "module", "scripts": { "simulasi": "node tools/sim.mjs" } }
+{ "name": "sandal-emak", "version": "1.0.0", "private": true, "type": "module", "scripts": { "simulasi": "node tools/sim.mjs" } }

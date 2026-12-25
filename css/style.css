@@ -35,8 +35,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 /* ---- beranda ---- */
 .beranda { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 2.6em 1.1em; display: flex; flex-direction: column; gap: 1.1em; align-items: center; } .beranda .tbl { font-size: 2.7em; }
-.ikon { display: flex; justify-content: center; gap: 2.6em; margin-top: .2em; } .ikon button { width: 6.4em; display: flex; flex-direction: column; align-items: center; } .ikon span { width: 4.8em; height: 4.8em; border-radius: 50%; display: grid; place-items: center; background: var(--krem); border: .32em solid var(--g); box-shadow: 0 .35em 0 var(--g); } .ikon svg { width: 2.5em; height: 2.5em; } .ikon em { font: 800 1.3em/1 "Baloo 2"; color: var(--g); background: var(--krem); border-radius: 1em; padding: .22em .6em .12em; margin-top: .45em; white-space: nowrap; } .ikon button:active span { transform: translateY(.2em); box-shadow: 0 .1em 0 var(--g); }
-.versi { font: 700 1.1em/1 "Baloo 2"; color: var(--g); background: rgba(255, 246, 227, .8); border-radius: 1em; padding: .3em .8em .15em; }
+.ikon { display: flex; justify-content: center; gap: 2.3em; margin-top: .2em; } .ikon button { width: 6.4em; display: flex; flex-direction: column; align-items: center; } .ikon span { width: 4.8em; height: 4.8em; border-radius: 50%; display: grid; place-items: center; background: var(--krem); border: .32em solid var(--g); box-shadow: 0 .35em 0 var(--g); } .ikon svg { width: 2.5em; height: 2.5em; } .ikon em { font: 800 1.3em/1 "Baloo 2"; color: var(--g); background: var(--krem); border-radius: 1em; padding: .22em .6em .12em; margin-top: .45em; white-space: nowrap; } .ikon button:active span { transform: translateY(.2em); box-shadow: 0 .1em 0 var(--g); }
+.versi { font: 700 1.1em/1 "Baloo 2"; color: var(--g); background: rgba(255, 246, 227, .8); border-radius: 1em; padding: .75em 1.2em .6em; text-decoration: none; }
 
 /* ---- pilih level ---- */
 .lv { display: flex; align-items: center; gap: 1.1em; width: 100%; background: #fff; border: .3em solid var(--g); border-radius: 1.8em; padding: .7em .9em; margin-bottom: .9em; text-align: left; box-shadow: 0 .35em 0 var(--g); } .lv:active { transform: translateY(.2em); box-shadow: 0 .1em 0 var(--g); } .lv canvas { flex: none; width: 6.4em; height: 6.4em; border-radius: 1.2em; border: .25em solid var(--g); }
@@ -62,3 +62,13 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 15em; hei
 .cara { display: flex; gap: 1.1em; align-items: center; background: #fff; border: .25em solid var(--g); border-radius: 1.5em; padding: .7em; margin-bottom: .8em; } .cara canvas { flex: none; width: 9em; height: 9em; border-radius: 1em; } .cara p { font-size: 1.45em; line-height: 1.25; } .cara p b { font: 400 1.18em/1.1 "Lilita One"; display: block; }
 .hitung { font: 400 15em/1 "Lilita One"; color: #fff; text-shadow: 0 .06em 0 var(--g), 0 0 .2em rgba(58, 29, 43, .6); animation: hitung .6s both; } @keyframes hitung { from { transform: scale(1.7); opacity: 0; } 30% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .muncul, .jr, .bintangB svg { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+/* ---- bagikan, tantangan, dan tautan luar ---- */
+.kisi { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; } .kisi .tbl.yt { justify-content: flex-start; padding-left: .8em; } .kisi .tbl.yt svg { height: 1.7em; }
+a.tbl { text-decoration: none; }
+.nomor { text-align: center; opacity: .6; margin-top: 1em; font-size: 1.2em !important; }
+.pratinjau canvas { display: block; width: 23em; margin: 0 auto 1em; border: .3em solid var(--g); border-radius: 1.4em; }
+.tengah > canvas { width: 11em; height: 11em; }
+.taut { text-align: center; background: #fff; border: .2em solid var(--g); border-radius: 1em; padding: .5em; margin-top: .8em; font-weight: 700 !important; overflow-wrap: anywhere; }
+.lawan { text-align: center; font-weight: 800 !important; background: #ffe0d2; border: .18em solid var(--g); border-radius: 1em; padding: .3em .6em; margin-top: .5em; } .lawan.on { background: #c9f5df; }
+.lanjutM { font-weight: 800 !important; margin-top: .3em; } .kecilT { font-size: 1.3em !important; margin-top: .6em; }

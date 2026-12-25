@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0 — 25 Desember 2026
+- Tulisan versi percobaan dan sakelar "Buka semua level" dihapus. Level dibuka dengan menamatkan level sebelumnya.
+- **Tantang Teman** di layar hasil: kartu gambar berisi skor dan bintang, dengan tautan yang membawa teman langsung ke level yang sama untuk mengalahkan skor itu.
+- Tombol Bagikan di beranda.
+- Ikuti Kami memuat laman littlefindsbylia.my.id, YouTube, Instagram, TikTok, dan Facebook. Tautan laman juga ada di beranda.
+- Setelah level terakhir menang, muncul ajakan ke Mampir Dulu! dan laman.
+- Google Analytics aktif.
+
 ## v0.1.0 — 24 Desember 2026 (versi percobaan)
 - Lima level: Dapur, Ruang Tamu, Kamar Mandi, Jemuran, dan Dapur Mati Lampu dengan bos Ratu Kecoa. Masing-masing empat gelombang.
 - Lempar satu jari, pantulan, tangkapan HAP!, dan dua sandal yang harus pulang dulu.

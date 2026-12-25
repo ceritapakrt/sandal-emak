@@ -10,6 +10,7 @@ import { lukisBeranda } from './beranda.js';
 import { S, muat, simpan, bintangLevel, terbuka } from './simpan.js';
 import { mulaiCatat, catat, catatKeluar } from './analytics.js';
 import { garis, bulat } from './art.js';
+import { bacaTantangan, angka } from './kartu.js';
 
 const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search), DEBUG = Q.has('debug');
 const LANG = 1 / 120;
@@ -19,9 +20,9 @@ class Game {
     this.terapkanAtur(); this.ukur(); this.sentuh(); mulaiCatat(); S.buka++; const h = new Date().toISOString().slice(0, 10); if (S.hariTerakhir && S.hariTerakhir !== h) catat('kembali_hari_lain', {}); S.hariTerakhir = h; simpan(); catat('buka_game', { ke: S.buka });
     addEventListener('resize', () => this.ukur()); addEventListener('orientationchange', () => setTimeout(() => this.ukur(), 250));
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.tinggal(); else this.suara.lanjut(); }); addEventListener('pagehide', () => this.tinggal()); addEventListener('blur', () => { if (this.modus === 'main') this.jeda(); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') this.kembali(); }); history.replaceState({ se: 0 }, ''); addEventListener('popstate', () => { if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') { this.kembali(); if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') history.pushState({ se: 1 }, ''); } });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') this.kembali(); }); const tt = bacaTantangan(Q); history.replaceState({ se: 0 }, ''); addEventListener('popstate', () => { if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') { this.kembali(); if (this.modus !== 'beranda' || this.ui.kini !== 'beranda') history.pushState({ se: 1 }, ''); } });
     $('bJeda').onclick = () => this.jeda(); const bangun = () => { this.suara.mulai(); }; for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) addEventListener(e, bangun, { passive: true });
-    this.keBeranda(); if (!Q.has('manual')) requestAnimationFrame((t) => this.putar(t));
+    this.keBeranda(); if (tt) { catat('tantangan_buka', tt); this.ui.tantangan(tt); setTimeout(() => { try { history.replaceState(history.state, '', location.pathname); } catch (e) { /* abaikan */ } }, 4000); } if (!Q.has('manual')) requestAnimationFrame((t) => this.putar(t));
   }
   // ---------- ukuran ----------
   ukur() {
@@ -37,12 +38,12 @@ class Game {
   levelBerikut() { for (const q of D.LEVEL) if (terbuka(q.no) && !bintangLevel(q.no)) return q.no; return S.level.akhir || 1; }
   keBeranda() { if (this.w && ['main', 'jeda', 'jurus', 'hitung'].includes(this.modus)) this.simpanJalan(); this.modus = 'beranda'; this.w = null; this.g.tarik = null; this.diam(); this.ui.hud(false); this.ui.beranda(); this.suara.musik('beranda'); }
   diam() { this.suara.dengung('dengung', 0); this.suara.dengung('nging', 0); }
-  mulaiLevel(n, lagi) {
-    if (lagi) catat('sekali_lagi', { level: n }); this.w = C.buatDunia({ level: n, seed: (Math.random() * 2 ** 31) | 0, H: this.g.H }); S.jalan = null; S.level.akhir = n; S.level['m' + n] = (S.level['m' + n] || 0) + 1; simpan(); catat('level_start', { level: n, ke: S.level['m' + n] });
+  mulaiLevel(n, lagi, lawan) {
+    if (lagi) catat('sekali_lagi', { level: n }); this.w = C.buatDunia({ level: n, seed: (Math.random() * 2 ** 31) | 0, H: this.g.H }); if (lawan) this.w.tantangan = { level: lawan.level, skor: lawan.skor }; S.jalan = null; S.level.akhir = n; S.level['m' + n] = (S.level['m' + n] || 0) + 1; simpan(); catat('level_start', { level: n, ke: S.level['m' + n], tantangan: lawan ? 1 : 0 });
     this.mulaiMain(); if (history.state && history.state.se === 0) history.pushState({ se: 1 }, ''); this.ucapMulai(); if (this.w.fase === 'pilih') this.bukaJurus(); else this.modus = 'main';
   }
   mulaiMain() { this.g.bersih(); this.sisa = 0; this.beku = 0; this.lambat = 0; this.ui.tutup(); this.ui.hud(true); const L = C.dataLevel(this.w); $('hLevel').textContent = `${L.no}. ${L.nama}`; $('hGel').innerHTML = L.g.map((q) => `<i class="${q.bos ? 'bos' : ''}"></i>`).join(''); this.skorT = this.w.skor; this.hud(true); this.suara.musik(L.no % 2 ? 'main' : 'main2'); }
-  ucapMulai() { const L = C.dataLevel(this.w); this.g.judul(`${L.no}. ${L.nama}`, L.ket, 1.7); }
+  ucapMulai() { const L = C.dataLevel(this.w); const T = this.w.tantangan; this.g.judul(`${L.no}. ${L.nama}`, T ? `Kalahkan skor ${angka(T.skor)}` : L.ket, 1.7); }
   lanjutkan() { const j = S.jalan; if (!j) return this.mulaiLevel(this.levelBerikut()); this.w = JSON.parse(JSON.stringify(j)); this.w.ev = []; C.ubahTinggi(this.w, this.g.H); this.mulaiMain(); if (history.state && history.state.se === 0) history.pushState({ se: 1 }, ''); if (this.w.bos) this.suara.musik('bos'); catat('lanjut_simpanan', { level: this.w.level }); if (this.w.fase === 'pilih') this.bukaJurus(); else this.hitungMundur(); }
   hitungMundur() { this.modus = 'hitung'; let n = 3; clearInterval(this.hm); const f = () => { if (this.modus !== 'hitung') { clearInterval(this.hm); return; } if (n > 0) { this.ui.hitung(n--); this.suara.main('cetak'); } else { clearInterval(this.hm); this.ui.tutup(); this.modus = 'main'; } }; f(); this.hm = setInterval(f, 560); }
   bukaJurus() { this.modus = 'jurus'; this.g.tarik = null; this.diam(); this.suara.redup(0.55, 0.4); this.ui.jurus(this.w); this.simpanJalan(); }
@@ -53,8 +54,8 @@ class Game {
   simpanJalan() { const w = this.w; if (!w || ['menang', 'kalah', 'tumbang'].includes(w.fase)) return; S.jalan = JSON.parse(JSON.stringify({ ...w, ev: [] })); simpan(); }
   tinggal() { if (this.modus === 'main' || this.modus === 'hitung') { this.jeda(); catatKeluar({ level: this.w.level, gelombang: this.w.gel + 1 }); } simpan(); this.suara.jeda(); }
   selesai(menang) {
-    const w = this.w, n = menang ? C.bintang(w) : 0, r = S.level[w.level], rekor = !r || w.skor > r.skor, dulu = bintangLevel(w.level); if (menang) { S.level[w.level] = { bintang: Math.max(dulu, n), skor: Math.max(r ? r.skor : 0, w.skor) }; } S.jalan = null; simpan();
-    catat('level_end', { level: w.level, hasil: menang ? 'menang' : 'kalah', bintang: n, skor: w.skor, gelombang: w.gel + 1, detik: Math.round(w.tg), hap: w.hapN, lempar: w.lemparN }); this.modus = 'hasil'; this.diam(); this.g.tarik = null; this.ui.hud(false); this.ui.hasil(w, menang, menang && rekor, menang && w.level === D.LEVEL.length && !dulu); this.suara.redup(0.25, menang ? 2.2 : 1.9); this.suara.main(menang ? 'menang' : 'kalah'); if (menang) { const rc = C.rincianBintang(w); rc.forEach((v, i) => v && setTimeout(() => this.modus === 'hasil' && this.suara.main('bintang' + i, { jarak: 0.01 }), 430 + i * 380)); } if (this.suara.kini && this.suara.kini.nama === 'bos') this.suara.musik('main');
+    const w = this.w, n = menang ? C.bintang(w) : 0, r = S.level[w.level], rekor = !r || w.skor > r.skor, dulu = bintangLevel(w.level), sah = terbuka(w.level); if (menang && sah) { S.level[w.level] = { bintang: Math.max(dulu, n), skor: Math.max(r ? r.skor : 0, w.skor) }; } S.jalan = null; simpan();
+    catat('level_end', { level: w.level, hasil: menang ? 'menang' : 'kalah', bintang: n, skor: w.skor, gelombang: w.gel + 1, detik: Math.round(w.tg), hap: w.hapN, lempar: w.lemparN, tantangan: w.tantangan ? (w.skor > w.tantangan.skor ? 'lewat' : 'kurang') : 'tidak' }); this.modus = 'hasil'; this.diam(); this.g.tarik = null; this.ui.hud(false); this.ui.hasil(w, menang, menang && sah && rekor, menang && sah && w.level === D.LEVEL.length && !dulu); this.suara.redup(0.25, menang ? 2.2 : 1.9); this.suara.main(menang ? 'menang' : 'kalah'); if (menang) { const rc = C.rincianBintang(w); rc.forEach((v, i) => v && setTimeout(() => this.modus === 'hasil' && this.suara.main('bintang' + i, { jarak: 0.01 }), 430 + i * 380)); } if (this.suara.kini && this.suara.kini.nama === 'bos') this.suara.musik('main');
   }
 
   // ---------- sentuhan: tarik ke bawah seperti ketapel, atau geser ke atas; keduanya melempar ke atas ----------
@@ -125,7 +126,7 @@ class Game {
       if (this.g.guruh) { this.g.guruh = false; this.suara.main('guruh', { v: 0.8, jarak: 6 }); } this.hud();
     }
     if (this.modus !== 'jeda' && this.modus !== 'hitung') this.g.maju(this.beku > 0 ? dt * 0.3 : dt); this.g.gambar(w);
-    if (w.level === 1 && this.modus === 'main' && w.lemparN === 0 && !this.g.tarik && w.fase === 'main' && w.gel === 0) { const c = this.g.c, s = this.g.cv.width / D.W; c.setTransform(s, 0, 0, s, 0, 0); this.tangan(c); }
+    if ((w.level === 1 || (w.tantangan && !S.tahu.lempar)) && this.modus === 'main' && w.lemparN === 0 && !this.g.tarik && w.fase === 'main' && w.gel === 0) { const c = this.g.c, s = this.g.cv.width / D.W; c.setTransform(s, 0, 0, s, 0, 0); this.tangan(c); }
   }
 }
 const kata = (k) => { const a = D.KATA[k]; return a[Math.floor(Math.random() * a.length)]; };
