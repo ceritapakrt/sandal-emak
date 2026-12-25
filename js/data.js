@@ -2,7 +2,7 @@
 //  SANDAL EMAK — DATA & SETELAN
 //  Semua angka keseimbangan, level, jurus, dan kalimat ada di sini.
 // ============================================================
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 export const CONFIG = {
   gaId: 'G-26SXQ1FQ6Y',                       // ID Google Analytics 4
@@ -12,6 +12,7 @@ export const CONFIG = {
   facebook: 'https://www.facebook.com/ceritapakrt',
   laman: 'https://littlefindsbylia.my.id/?utm_source=sandal_emak&utm_medium=game',
   mampir: 'https://warkop.littlefindsbylia.my.id/?utm_source=sandal_emak&utm_medium=game',
+  traktir: 'https://trakteer.id/littlefindsbylia',  // tombol "Traktir Pak RT" di layar hasil. Kosong = tidak tampil
   alamat: 'https://sandal.littlefindsbylia.my.id/',
   shortTerbaru: '',                           // opsional: alamat satu Short tertentu. Kosong = ke channel
   tantanganHarian: false,                     // disiapkan untuk versi lengkap

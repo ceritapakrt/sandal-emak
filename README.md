@@ -3,7 +3,7 @@
 Game lempar sandal untuk HP. Kecoa mengincar barang di meja Emak, dan sandalnya cuma sepasang.
 Gratis, dimainkan di peramban, dan menjadi pintu ke channel [Kos Tanggal Tua](https://www.youtube.com/@kostanggaltua).
 
-**Versi 1.0.0, lima level.**
+**Versi 1.0.1, lima level.**
 
 ## Cara main
 

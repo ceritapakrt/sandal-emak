@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.1 — 25 Desember 2026
+- Tombol kecil **Traktir Pak RT** (Trakteer) di bawah tombol main lagi pada layar hasil, dengan Pak RT yang bergerak di sampingnya. Tidak pernah muncul saat melempar.
+
 ## v1.0.0 — 25 Desember 2026
 - Tulisan versi percobaan dan sakelar "Buka semua level" dihapus. Level dibuka dengan menamatkan level sebelumnya.
 - **Tantang Teman** di layar hasil: kartu gambar berisi skor dan bintang, dengan tautan yang membawa teman langsung ke level yang sama untuk mengalahkan skor itu.
